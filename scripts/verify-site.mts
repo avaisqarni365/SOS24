@@ -9,8 +9,8 @@ import { SERVICE_PAGES, CITY_PAGES } from "../src/data/seo-pages.ts";
 
 const OUT = path.resolve(process.argv[2] || "out");
 const SITE = readFileSync("src/lib/site.ts", "utf8").match(/SITE_URL = "([^"]+)"/)?.[1] ?? "";
-/** Back-office pages: must be noindex and must not be in the sitemap. */
-const PRIVATE = new Set(["/admin/", "/mein-auftrag/"]);
+/** Back-office pages and pages sent by link only: must be noindex and must not be in the sitemap. */
+const PRIVATE = new Set(["/admin/", "/mein-auftrag/", "/bewertung/wuppertal/"]);
 const HOME_KEYWORD = "Kellersanierung";
 
 const errors: string[] = [];
