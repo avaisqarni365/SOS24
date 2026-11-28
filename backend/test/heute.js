@@ -54,6 +54,11 @@ const dr = api('api_reviewDraft', ' Herr  Schmidt ', '0171 2223344', '45144 Esse
 assert(dr.wa.startsWith('https://wa.me/491712223344?text='), dr.wa);
 assert(dr.text.includes('Guten Tag Herr Schmidt,') && dr.text.includes('in Essen und im Ruhrgebiet') && dr.text.includes('(Horizontalsperre)') && dr.text.includes(rv.link), dr.text);
 assert.strictEqual(api('api_reviewDraft', 'Frau Demir', '', '', '').wa, '', 'no phone: text only');
+const tips = api('api_reviewDraft', 'Herr Kaya', '0171 2223344', '45144 Essen', 'Schimmelsanierung').text;
+assert(/1\. Was war das Problem\?/.test(tips) && /\(Essen, gern mit Stadtteil\)/.test(tips), 'three short questions with the town');
+assert(/Die Schimmelsanierung dauerte … und danach war …/.test(tips) && /in Essen Schimmel …/.test(tips), 'mould jobs get Schimmelsanierung openings');
+assert(/Die Arbeiten dauerten …/.test(api('api_reviewDraft', 'Herr Kaya', '', '44787 Bochum', 'Horizontalsperre').text), 'other jobs get the general openings');
+assert(!/Sterne|5\s?★|fünf/i.test(tips) && /ganz offen/.test(tips), 'still no stars, still honest');
 assert.throws(() => api('api_reviewDraft', '', '0171 2223344', '45144 Essen', ''), /Namen des Kunden/);
 assert.strictEqual(sheets['Bewertungsanfragen'].data.length, rvRows, 'a draft stores nothing');
 assert.strictEqual(rv.items[1].asked, iso(NOW));
