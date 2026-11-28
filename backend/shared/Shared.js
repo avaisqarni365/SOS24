@@ -835,6 +835,23 @@ function reviewLink_(key) {
   var own = key === 'wuppertal' ? String(config_('review_link_wuppertal') || '').trim() : '';
   return /^https:\/\/(g\.page|maps\.app\.goo\.gl|search\.google\.com|www\.google\.com)\//.test(own) ? own : REVIEW_LINK;
 }
+/* Four sentence openings for a customer who does not know how to begin. They only open the
+ * sentence; what happened is the customer's to fill in. For mould jobs they name the Schimmelsanierung. */
+function reviewStarters_(town, job) {
+  var at = town ? ' in ' + town : '';
+  if (/schimmel/i.test(job)) return [
+    '„Wir hatten in unserem Haus' + at + ' Schimmel …“',
+    '„Herr Mahmood hat zuerst … gemessen und uns erklärt, woher der Schimmel kommt: …“',
+    '„Die Schimmelsanierung dauerte … und danach war …“',
+    '„Besonders gut fand ich …“'
+  ];
+  return [
+    '„Wir hatten in unserem Haus' + at + ' das Problem, dass …“',
+    '„Herr Mahmood hat zuerst … gemessen und uns erklärt, …“',
+    '„Die Arbeiten dauerten … und danach war …“',
+    '„Besonders gut fand ich …“'
+  ];
+}
 /* The complete message that asks a customer for a review, and the WhatsApp link that opens it.
  * It names the customer's town and the work done, says why a review helps and what is useful to
  * mention. It never suggests the wording or the number of stars: the review is the customer's own. */
@@ -851,11 +868,19 @@ function reviewAsk_(name, phone, address, service) {
     '',
     'Es dauert nur eine Minute: ' + link,
     '',
-    'Hilfreich für andere ist, wenn Sie kurz schreiben, was gemacht wurde' + (job ? ' (' + job + ')' : '') + ', in welchem Ort, und wie Sie Beratung, Sauberkeit und Ergebnis erlebt haben. Schreiben Sie bitte ganz offen, auch wenn etwas nicht gepasst hat.',
+    'Kleiner Tipp für den Text, zwei bis vier Sätze genügen:',
+    '1. Was war das Problem?',
+    '2. Was haben wir gemacht' + (job ? ' (' + job + ')' : '') + ' und wo' + (r.town ? ' (' + r.town + ', gern mit Stadtteil)' : ' (Ort, gern mit Stadtteil)') + '?',
+    '3. Wie war es für Sie: Beratung, Termin, Sauberkeit, Ergebnis?',
+    '',
+    'Falls Ihnen der Anfang fehlt:'
+  ].concat(reviewStarters_(r.town, job), [
+    '',
+    'Schreiben Sie bitte ganz offen, auch wenn etwas nicht gepasst hat.',
     '',
     'Herzlichen Dank und viele Grüße',
     'Shahzad Mahmood, sos-abdichtung, 0172 2064177'
-  ].join('\n');
+  ]).join('\n');
   return {text: text, wa: to.length >= 8 ? 'https://wa.me/' + to + '?text=' + encodeURIComponent(text) : '', town: r.town, area: r.area, region: r.key, link: link};
 }
 /* Enquiry IDs whose customer was already asked or has already reviewed (admin tab "Bewertungen"). */
