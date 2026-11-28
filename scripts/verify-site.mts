@@ -10,7 +10,9 @@ import { SERVICE_PAGES, CITY_PAGES } from "../src/data/seo-pages.ts";
 const OUT = path.resolve(process.argv[2] || "out");
 const SITE = readFileSync("src/lib/site.ts", "utf8").match(/SITE_URL = "([^"]+)"/)?.[1] ?? "";
 /** Back-office pages and pages sent by link only: must be noindex and must not be in the sitemap. */
-const PRIVATE = new Set(["/admin/", "/mein-auftrag/", "/bewertung/wuppertal/"]);
+const PRIVATE_ROUTES = new Set(["/admin/", "/mein-auftrag/"]);
+/* The review page of each town (/bewertung/<stadt>/) is sent to customers by link only. */
+const PRIVATE = { has: (route: string) => PRIVATE_ROUTES.has(route) || /^\/bewertung\/[^/]+\/$/.test(route) };
 const HOME_KEYWORD = "Kellersanierung";
 
 const errors: string[] = [];
