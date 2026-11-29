@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { SERVICE_PAGES, CITY_PAGES } from "../src/data/seo-pages.ts";
+import { ESSEN_DISTRICTS } from "../src/data/essen-districts.ts";
 
 const OUT = path.resolve(process.argv[2] || "out");
 const SITE = readFileSync("src/lib/site.ts", "utf8").match(/SITE_URL = "([^"]+)"/)?.[1] ?? "";
@@ -197,6 +198,16 @@ for (const c of CITY_PAGES) {
   ].join(" ");
   const n = words(own);
   if (n < THIN_WORDS) warn(`/kellersanierung/${c.slug}/`, `thin: ${n} words of its own (aim for ${THIN_WORDS}+)`);
+}
+// The Essen district pages: the same rule, and each must name its district in title and h1.
+for (const d of ESSEN_DISTRICTS) {
+  const route = `/kellersanierung/essen/${d.slug}/`;
+  const own = [d.lede, ...d.factors.map((l) => `${l.name} ${l.text}`), ...d.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...d.faqs.flatMap((f) => [f.q, f.a])].join(" ");
+  const n = words(own);
+  if (n < THIN_WORDS) err(route, `thin: ${n} words of its own (needs ${THIN_WORDS}+)`);
+  if (!htmlByRoute.has(route)) err(route, "district page was not built");
+  if (!d.title.includes(d.name) || !d.h1.includes(d.name)) err(route, `district "${d.name}" missing in title or h1`);
+  if (!(htmlByRoute.get("/kellersanierung/essen/") ?? "").includes(`href="${route}"`)) err(route, "not linked from the Essen page");
 }
 
 // ------------------------------------------------------------ report
