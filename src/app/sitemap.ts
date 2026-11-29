@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_PAGES, CITY_PAGES } from "@/data/seo-pages";
 import { FILM_PAGES } from "@/data/films";
+import { ESSEN_DISTRICTS } from "@/data/essen-districts";
 import { JOB_ROLES } from "@/data/jobs";
 import { abs } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-27");
+  const lastModified = new Date("2026-11-29");
   return [
     { url: abs("/"), lastModified, changeFrequency: "monthly", priority: 1 },
     ...SERVICE_PAGES.map((s) => ({
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...ESSEN_DISTRICTS.map((d) => ({
+      url: abs(`/kellersanierung/essen/${d.slug}/`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     { url: abs("/kellersanierung/"), lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: abs("/leistungen/"), lastModified, changeFrequency: "monthly", priority: 0.9 },
