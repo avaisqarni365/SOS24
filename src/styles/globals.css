@@ -8914,7 +8914,7 @@ main .sc-body { font-size: 1.0625rem !important; line-height: 1.5 !important; co
 /* white like paper: calm and clear for readers of every age */
 .rx-band { background: #ffffff; }
 html[data-theme="dark"] .rx-band { background: transparent; }
-.rx { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.rx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
 @media (min-width: 1024px) {
   .rx { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
 }
@@ -8924,11 +8924,11 @@ html[data-theme="dark"] .rx-band { background: transparent; }
 .region-map__area.is-sel path { fill: rgb(var(--pw-accent-rgb) / 0.46); stroke: var(--pw-deep); stroke-width: 2.6; filter: drop-shadow(0 6px 10px rgb(var(--pw-accent-rgb) / 0.35)); }
 .region-map__area path { transition: fill 180ms; }
 .region-map__area { cursor: pointer; }
-.rx__panel { display: grid; gap: 0.85rem; min-width: 0; }
+.rx__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; }
 .rx__search { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.1rem; border-radius: 999px; background: #ffffff; border: 1px solid rgb(var(--c-line) / 0.14); box-shadow: var(--frame-shadow); }
 .rx__search:focus-within { border-color: var(--pw-accent); outline: 2px solid rgb(var(--pw-accent-rgb) / 0.25); outline-offset: 1px; }
 .rx__search svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--pw-deep); }
-.rx__search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; font-size: 1rem; color: inherit; outline: none; }
+.rx__search input { flex: 1; width: 100%; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; font-size: 1rem; color: inherit; outline: none; }
 .rx__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .rx__chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.8rem; border-radius: 999px; background: #ffffff; border: 1px solid rgb(var(--c-line) / 0.14); font-size: 0.95rem; font-weight: 650; color: #0f2537; transition: border-color 160ms, background 160ms; }
 .rx__chip:hover, .rx__chip:focus-visible { border-color: var(--pw-accent); }
