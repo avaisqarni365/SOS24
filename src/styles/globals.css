@@ -9031,8 +9031,6 @@ html[data-theme="dark"] .admin-gate__d { color: #c9d6e3; }
   .book-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; }
   .book-hero__photo { aspect-ratio: 16 / 9; }
 }
-html[data-theme="dark"] #termin .book-hero__name { color: #f2f6fb !important; }
-html[data-theme="dark"] #termin .book-hero__role { color: #c9d6e3 !important; }
 
 /* ===========================================================================
    ADMIN - one dashboard: a fixed menu on the left in three groups (Betrieb,
@@ -9547,3 +9545,56 @@ html[data-theme="dark"] :is(.ed__line.is-opt, .dw__lines tr.is-opt td, .dw__move
 /* one slim line in the menu: small, but still easy to tap */
 .mnav__social .social--mini a { width: 34px; height: 34px; }
 .mnav__social .social--mini svg { width: 1.05rem; height: 1.05rem; }
+
+/* ===========================================================================
+   WHITE PANELS IN DARK MODE - the booking box, the contact form, the price
+   calculator and the chat assistant keep their white cards in dark mode
+   (their Tailwind colours are literal), but the dark theme's text tokens
+   reached inside and set headings and names in near-white. A white panel is
+   a light island: it gets the light theme's ink back for its whole subtree.
+   The navy result panel of the calculator is the reverse, in both themes.
+   ========================================================================= */
+html[data-theme="dark"] :is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-\[\#f8fafc\]) {
+  color-scheme: light;
+  --ink: #14253c;
+  --ink-strong: #071628;
+  --ink-soft: #33435a;
+  --ink-on-surface: #14253c;
+  --text-on-bone: #14253c;
+  --head-on-bone: #071628;
+  --sc-ink: #14253c;
+  --sc-ink-soft: #33435a;
+  --accent: var(--pw-accent);
+  --accent-deep: var(--pw-deep);
+  --line: rgb(43 69 112 / 0.12);
+  --c-bone: 20 37 60;
+  --c-bone2: 7 22 40;
+  --c-soft: 51 67 90;
+  --c-line: 43 69 112;
+  --c-ink: 244 245 247;
+  --c-ink2: 255 255 255;
+  --c-ink3: 234 236 240;
+  --c-mint: var(--pw-accent-rgb);
+  --c-emerald: var(--pw-mark-rgb);
+  --c-accent-deep: var(--pw-deep-rgb);
+  color: #14253c;
+}
+.bg-brand-950,
+.bg-brand-900,
+.bg-\[\#0f2537\] {
+  color-scheme: dark;
+  --ink: #f2f6fb;
+  --ink-strong: #ffffff;
+  --ink-soft: #c9d6e3;
+  --ink-on-surface: #f2f6fb;
+  --text-on-bone: #c9d6e3;
+  --head-on-bone: #ffffff;
+  --sc-ink: #f2f6fb;
+  --sc-ink-soft: #c9d6e3;
+  --c-bone: 242 246 251;
+  --c-soft: 201 214 227;
+  --c-line: 255 255 255;
+  color: #f2f6fb;
+}
+/* the light theme sets bold words in paragraphs near-black; not on navy */
+html main :is(.bg-brand-950, .bg-brand-900, .bg-\[\#0f2537\]) :is(p, li, dd) strong { color: #ffffff; }

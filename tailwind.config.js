@@ -22,6 +22,22 @@ module.exports = {
           darkText: '#050807',
         },
         line: 'rgb(var(--c-line) / <alpha-value>)',
+        // The logo navy as a scale. The calculator and the chat assistant were
+        // written against `brand-*` classes that had no palette behind them, so
+        // their dark panels and selected states rendered as nothing.
+        brand: {
+          50: '#eef4fb',
+          100: '#d9e6f5',
+          200: '#b4cbe8',
+          300: '#8fb0db',
+          400: '#5f8bc6',
+          500: '#3e6aa8',
+          600: '#2b5288',
+          700: '#1f3f6c',
+          800: '#173052',
+          900: '#10233d',
+          950: '#0a1628',
+        },
         /* Semantic aliases. Every one resolves through a channel variable, and
            those are redefined by the theme AND by each surface (.band-ink,
            .surface-bone, .theme-dark), so a `text-ink` sits correctly on a

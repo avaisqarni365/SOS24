@@ -481,7 +481,7 @@ export default function ContactForm({ compact = false, defaultDamage, place }: C
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Direkt-Kontakt &amp; Notdienst
                   </div>
                   <a
@@ -501,7 +501,7 @@ export default function ContactForm({ compact = false, defaultDamage, place }: C
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     E-Mail
                   </div>
                   <a
@@ -518,7 +518,7 @@ export default function ContactForm({ compact = false, defaultDamage, place }: C
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Einsatzgebiet &amp; Firmensitz
                   </div>
                   <p className="text-sm font-semibold text-slate-800">
@@ -535,7 +535,7 @@ export default function ContactForm({ compact = false, defaultDamage, place }: C
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Erreichbarkeit
                   </div>
                   <p className="text-sm font-semibold text-slate-800">
