@@ -10,7 +10,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs, LayerStack, Prose, FaqList, LinkGrid } from "@/components/seo/SubpageParts";
 import { CITY_PAGES, SERVICE_PAGES } from "@/data/seo-pages";
 import { FILM_PAGES } from "@/data/films";
-import { ESSEN_DISTRICTS } from "@/data/essen-districts";
+import { districtsOf } from "@/data/city-districts";
 import { SERVICE_CARDS } from "@/data/services";
 import { COMPANY, COMPANY_INFO, LOCATIONS } from "@/data/content-data";
 import { BUSINESS_ID, WEBSITE_ID, abs, businessNode, websiteNode, breadcrumbNode, faqNode, OG_IMAGE } from "@/lib/site";
@@ -323,12 +323,12 @@ export default function CityPage({ params }: { params: { city: string } }) {
                   </li>
                 ))}
               </ul>
-              {/* Essen, where we are based, has a page of its own for the larger districts */}
-              {page.slug === "essen" && (
+              {/* the larger districts have a page of their own */}
+              {districtsOf(page.slug).length > 0 && (
                 <div className="mt-10">
                   <LinkGrid
-                    title="Kellersanierung in Ihrem Essener Stadtteil"
-                    links={ESSEN_DISTRICTS.map((d) => ({ href: `/kellersanierung/essen/${d.slug}/`, label: `Kellersanierung Essen-${d.name}`, sub: d.plz.join(" · ") }))}
+                    title={`Kellersanierung in Ihrem Stadtteil in ${page.name}`}
+                    links={districtsOf(page.slug).map((d) => ({ href: `/kellersanierung/${page.slug}/${d.slug}/`, label: `Kellersanierung ${page.name}-${d.name}`, sub: d.plz.join(" · ") }))}
                   />
                 </div>
               )}

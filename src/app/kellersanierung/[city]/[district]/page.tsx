@@ -7,7 +7,8 @@ import HomeSteps from "@/components/sections/HomeSteps";
 import OnlineAppointmentBooking from "@/components/sections/OnlineAppointmentBooking";
 import JsonLd from "@/components/seo/JsonLd";
 import { Breadcrumbs, LayerStack, Prose, FaqList, LinkGrid } from "@/components/seo/SubpageParts";
-import { ESSEN_DISTRICTS, essenDistrict } from "@/data/essen-districts";
+import { ALL_DISTRICTS, districtPage } from "@/data/city-districts";
+import { CITY_PAGES } from "@/data/seo-pages";
 import { SERVICE_CARDS } from "@/data/services";
 import { COMPANY, COMPANY_INFO } from "@/data/content-data";
 import { BUSINESS_ID, WEBSITE_ID, abs, businessNode, websiteNode, breadcrumbNode, faqNode, OG_IMAGE } from "@/lib/site";
@@ -15,17 +16,19 @@ import { hy } from "@/lib/hyphenate";
 
 export const dynamicParams = false;
 
-/* District pages exist for Essen only: the town where the business is based. */
+/* One page per district, for the towns listed in CITY_DISTRICTS. */
 export function generateStaticParams() {
-  return ESSEN_DISTRICTS.map((d) => ({ city: "essen", district: d.slug }));
+  return ALL_DISTRICTS.map(({ city, d }) => ({ city, district: d.slug }));
 }
 
-const find = (params: { city: string; district: string }) => (params.city === "essen" ? essenDistrict(params.district) : undefined);
+const find = (params: { city: string; district: string }) => districtPage(params.city, params.district);
+/** "Essen-Werden", but "Dortmunder Kreuzviertel" style names stay readable: the h1 carries the wording. */
+const cityOf = (slug: string) => CITY_PAGES.find((c) => c.slug === slug)!;
 
 export function generateMetadata({ params }: { params: { city: string; district: string } }): Metadata {
   const page = find(params);
   if (!page) return {};
-  const path = `/kellersanierung/essen/${page.slug}/`;
+  const path = `/kellersanierung/${params.city}/${page.slug}/`;
   return {
     title: page.title,
     description: page.metaDescription,
@@ -37,14 +40,17 @@ export function generateMetadata({ params }: { params: { city: string; district:
 export default function DistrictPage({ params }: { params: { city: string; district: string } }) {
   const page = find(params);
   if (!page) notFound();
-  const place = `Essen-${page.name}`;
-  const path = `/kellersanierung/essen/${page.slug}/`;
+  const city = cityOf(params.city);
+  const home = city.slug === "essen";
+  const place = `${city.name}-${page.name}`;
+  const cityPath = `/kellersanierung/${city.slug}/`;
+  const path = `${cityPath}${page.slug}/`;
   const termin = `/termin/?ort=${encodeURIComponent(place)}`;
   const whatsapp = `https://wa.me/${COMPANY.whatsappNumber}?text=${encodeURIComponent(`Hallo Herr Mahmood, ich habe ein Feuchtigkeitsproblem im Keller in ${place} und wünsche eine kostenlose Feuchtemessung.`)}`;
   const crumbs = [
     { name: "Startseite", path: "/" },
     { name: "Kellersanierung NRW", path: "/kellersanierung/" },
-    { name: "Kellersanierung Essen", path: "/kellersanierung/essen/" },
+    { name: `Kellersanierung ${city.name}`, path: cityPath },
     { name: page.name, path },
   ];
   const placeId = `${abs(path)}#place`;
@@ -72,7 +78,7 @@ export default function DistrictPage({ params }: { params: { city: string; distr
       "@id": placeId,
       name: place,
       geo: { "@type": "GeoCoordinates", latitude: page.geo.lat, longitude: page.geo.lng },
-      containedInPlace: { "@type": "City", name: "Essen", "@id": `${abs("/kellersanierung/essen/")}#city` },
+      containedInPlace: { "@type": "City", name: city.name, "@id": `${abs(cityPath)}#city` },
     },
     {
       "@type": "Service",
@@ -89,9 +95,9 @@ export default function DistrictPage({ params }: { params: { city: string; distr
   ];
 
   const nearby = page.nearby
-    .map((slug) => essenDistrict(slug))
+    .map((slug) => districtPage(city.slug, slug))
     .filter(Boolean)
-    .map((d) => ({ href: `/kellersanierung/essen/${d!.slug}/`, label: `Kellersanierung Essen-${d!.name}`, sub: d!.plz.join(" · ") }));
+    .map((d) => ({ href: `${cityPath}${d!.slug}/`, label: `Kellersanierung ${city.name}-${d!.name}`, sub: d!.plz.join(" · ") }));
 
   return (
     <>
@@ -136,7 +142,7 @@ export default function DistrictPage({ params }: { params: { city: string; distr
                 <div className="rounded-2xl border border-line/12 bg-surface p-4 shadow-sm sm:col-span-3">
                   <dt className="sc-label text-accent-deep font-bold">Unser Betrieb in Essen</dt>
                   <dd className="mt-1 text-sm font-semibold text-ink leading-relaxed">
-                    sos-abdichtung, {COMPANY_INFO.street}, 45144 Essen-Frohnhausen. Feuchtemessung in {page.name} in der Regel innerhalb von 24 Stunden, kostenlos.
+                    sos-abdichtung, {COMPANY_INFO.street}, 45144 Essen-Frohnhausen. Feuchtemessung in {page.name} in der Regel innerhalb von {city.responseTime}, kostenlos.
                   </dd>
                 </div>
               </dl>
@@ -155,7 +161,7 @@ export default function DistrictPage({ params }: { params: { city: string; distr
           <div className="sc-wrap">
             <div className="band-ink flex flex-col gap-6 rounded-3xl border border-line/12 p-7 shadow-lg sm:p-10 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="sc-label font-bold">Aus Frohnhausen zu Ihnen nach {page.name}</p>
+                <p className="sc-label font-bold">{home ? "Aus Frohnhausen" : "Aus Essen"} zu Ihnen nach {page.name}</p>
                 <h2 className="mt-2 font-editorial text-2xl font-bold leading-tight text-ink sm:text-3xl">Erst messen, dann entscheiden: Die Feuchtemessung ist kostenlos.</h2>
                 <p className="mt-2 text-sm font-medium">Danach bekommen Sie ein schriftliches Messprotokoll und einen Festpreis, der sich nicht mehr ändert.</p>
               </div>
@@ -177,10 +183,10 @@ export default function DistrictPage({ params }: { params: { city: string; distr
           <div className="sc-wrap grid gap-12">
             <FaqList faqs={page.faqs} title={`Fragen aus ${page.name}`} />
             <LinkGrid
-              title="Ganz Essen"
-              links={[{ href: "/kellersanierung/essen/", label: "Kellersanierung Essen", sub: "Alle Stadtteile, Leistungen und Fragen" }]}
+              title={`Ganz ${city.name}`}
+              links={[{ href: cityPath, label: `Kellersanierung ${city.name}`, sub: "Alle Stadtteile, Leistungen und Fragen" }]}
             />
-            {nearby.length > 0 && <LinkGrid title="Weitere Essener Stadtteile" links={nearby} />}
+            {nearby.length > 0 && <LinkGrid title={`Weitere Stadtteile in ${city.name}`} links={nearby} />}
             <LinkGrid title={`Leistungen in ${page.name}`} links={SERVICE_CARDS.map((s) => ({ href: `/leistungen/${s.slug}/`, label: s.title }))} />
           </div>
         </section>
