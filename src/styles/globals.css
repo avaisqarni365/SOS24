@@ -9598,3 +9598,19 @@ html[data-theme="dark"] :is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-\[\#f8fa
 }
 /* the light theme sets bold words in paragraphs near-black; not on navy */
 html main :is(.bg-brand-950, .bg-brand-900, .bg-\[\#0f2537\]) :is(p, li, dd) strong { color: #ffffff; }
+
+/* ===========================================================================
+   PAGE TITLES WITHOUT A SCRIPT - h1s are sized here once, not refitted after
+   load (that moved the first screen on desktop). The sizes keep the longest
+   word of every title on one line: "Feuchtigkeitsmessung" and
+   "Datenschutzerklärung" on a 320px phone, "Essen-Holsterhausen" beside the
+   city panel at 1024px. No hyphenation: a title is never split mid-word.
+   ========================================================================= */
+html body main h1[class] { -webkit-hyphens: manual !important; hyphens: manual !important; overflow-wrap: break-word; }
+@media (max-width: 639px) {
+  html body main h1[class] { font-size: min(2.5rem, 8.2vw) !important; line-height: 1.08 !important; }
+  html body .hero.band-ink h1.hero__title { font-size: min(2.6rem, 11.5vw) !important; }
+}
+@media (min-width: 1024px) {
+  html body main h1[class]:not(.hero__title) { font-size: min(4.6vw, 3.6rem) !important; line-height: 1.06 !important; }
+}
