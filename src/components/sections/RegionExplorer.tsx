@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, CalendarCheck, Car, Clock, MapPin, Navigation, Phone, Search } from "lucide-react";
 import { COMPANY_INFO } from "@/data/content-data";
 
@@ -14,7 +14,6 @@ export interface ExplorerCity {
   response: string;
   km: number;
   min: number;
-  d: string;
   cx: number;
   cy: number;
 }
@@ -23,9 +22,16 @@ export interface ExplorerMap {
   frame: { x: number; y: number; w: number; h: number };
   /** label size relative to the frame */
   k: number;
-  context: string[];
   hq: { x: number; y: number };
 }
+/** The municipal outlines, served as a file of their own (about 95 KB) so they stay out of the page. */
+export interface RegionShapes {
+  context: string[];
+  areas: Record<string, string>;
+}
+
+/** Where the outlines are served (src/app/region-map.json/route.ts). */
+const REGION_SHAPES_URL = "/region-map.json";
 
 /** The office as Google Maps knows it: the route link starts the visitor's own navigation there. */
 const OFFICE_QUERY = "sos-abdichtung, Niebuhrstraße 46, 45144 Essen";
@@ -52,9 +58,31 @@ function outline(d: string) {
 export default function RegionExplorer({ map, cities }: { map: ExplorerMap; cities: ExplorerCity[] }) {
   const [sel, setSel] = useState("essen");
   const [q, setQ] = useState("");
+  const [shapes, setShapes] = useState<RegionShapes | null>(null);
+  const root = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLElement>(null);
   const city = cities.find((c) => c.slug === sel) ?? cities[0];
-  const vb = useMemo(() => outline(city.d), [city.d]);
+  const d = shapes?.areas[city.slug] ?? "";
+  const vb = useMemo(() => (d ? outline(d) : "0 0 1 1"), [d]);
+
+  // the outlines load when the map is a screen or two away, not with the page
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let done = false;
+    const load = () => {
+      if (done) return;
+      done = true;
+      fetch(REGION_SHAPES_URL)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((s: RegionShapes | null) => s && setShapes(s))
+        .catch(() => {});
+    };
+    if (!("IntersectionObserver" in window)) return load();
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && (io.disconnect(), load()), { rootMargin: "1200px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   // a typed postcode goes along to the booking form with the town
   const plz = /^\d{5}$/.test(q.trim()) && city.plz.includes(q.trim()) ? q.trim() + " " : "";
   const booking = `/termin/?ort=${encodeURIComponent(plz + city.name)}`;
@@ -80,14 +108,14 @@ export default function RegionExplorer({ map, cities }: { map: ExplorerMap; citi
   const label = { fontSize: `${21 * map.k}px`, strokeWidth: `${4 * map.k}px` };
 
   return (
-    <div className="rx">
+    <div className="rx" ref={root}>
       <figure className="region-map__frame rx__map">
         <svg data-i18n="" viewBox={map.vb} className="region-map region-map--nrw" role="img" aria-labelledby="region-map-title">
           <title id="region-map-title">{`Karte des Einsatzgebiets in NRW: ${cities.map((c) => c.name).join(", ")}; Sitz in Essen`}</title>
           <rect x={map.frame.x} y={map.frame.y} width={map.frame.w} height={map.frame.h} className="region-map__bg" />
           <g className="region-map__context">
-            {map.context.map((d, i) => (
-              <path key={i} d={d} />
+            {shapes?.context.map((p, i) => (
+              <path key={i} d={p} />
             ))}
           </g>
           {cities.map((c) => (
@@ -98,7 +126,7 @@ export default function RegionExplorer({ map, cities }: { map: ExplorerMap; citi
               aria-current={c.slug === sel ? "true" : undefined}
               className={`region-map__area${c.slug === "essen" ? " is-main" : ""}${c.slug === sel ? " is-sel" : ""}`}
             >
-              <path d={c.d} />
+              {shapes && <path d={shapes.areas[c.slug]} />}
               <text x={c.cx} y={c.cy} textAnchor="middle" style={label}>
                 {c.label}
               </text>
@@ -163,7 +191,7 @@ export default function RegionExplorer({ map, cities }: { map: ExplorerMap; citi
               <h3 className="rx__t">Kellersanierung in {city.name}</h3>
             </div>
             <svg className="rx__shape" viewBox={vb} aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-              <path d={city.d} />
+              {d && <path d={d} />}
             </svg>
           </div>
           <dl className="rx__facts">
