@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 
-const SELECTOR = "main h1, main h2, main .sc-display";
+// Page titles (h1) keep the size the stylesheet gives them: they sit at the
+// top of the first screen, so refitting them after load moved the whole hero
+// (layout shift 0.06-0.23 on desktop) and shrank the display type to ~37px.
+const SELECTOR = "main h2, main .sc-display:not(h1)";
 
 /** smallest sizes a heading may shrink to before it is allowed to wrap */
 function minSize(el: HTMLElement) {
@@ -36,7 +39,7 @@ function fit(el: HTMLElement) {
 }
 
 /**
- * Every heading on one line: a heading that would wrap is set a little
+ * Every section heading on one line: a heading that would wrap is set a little
  * smaller until it fits the column, down to a readable minimum; only a
  * heading too long even then wraps. Refits on resize, after the web fonts
  * load, and when the language changes the text.
