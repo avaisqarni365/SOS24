@@ -14,6 +14,7 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import HeadingFit from "@/components/ui/HeadingFit";
 import LabelFit from "@/components/ui/LabelFit";
 import Reveal from "@/components/ui/Reveal";
+import AnimationGate from "@/components/ui/AnimationGate";
 import GrokLeadBot from "@/components/ai/GrokLeadBot";
 import VisitBeacon from "@/components/analytics/VisitBeacon";
 
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <LabelFit />
           <JustifyFit />
           <Reveal />
+          <AnimationGate />
           <GrokLeadBot />
           <MobileContactBar />
           <ConsentBanner />
