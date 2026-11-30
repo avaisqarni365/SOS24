@@ -1,13 +1,12 @@
 import { SERVICE_CARDS } from "@/data/services";
 import { FAQS, COMPANY_INFO } from "@/data/content-data";
-import { CITY_PAGES } from "@/data/seo-pages";
 import { FaqCards } from "@/components/seo/SubpageParts";
-import { MAP_AREAS, MAP_ESSEN, MAP_W } from "@/data/region-map";
+import { regionData } from "@/data/region-explorer";
 import { SERVICE_FACTS } from "@/data/service-facts";
 import { CHEMISTRY } from "@/data/chemistry";
 import ServiceGrid from "@/components/sections/ServiceGrid";
 import FeuchteScanner from "@/components/interactive/FeuchteScanner";
-import RegionExplorer, { type ExplorerCity, type ExplorerMap } from "@/components/sections/RegionExplorer";
+import RegionExplorer from "@/components/sections/RegionExplorer";
 import { hy } from "@/lib/hyphenate";
 
 /* ------------------------------------------------------------- scanner -- */
@@ -84,56 +83,9 @@ export function ServicesRail() {
 }
 
 /* --------------------------------------------------------------- region -- */
-/** Short names where the full one would cover its neighbours on the map. */
-const MAP_LABEL: Record<string, string> = { "Mülheim an der Ruhr": "Mülheim", "Wermelskirchen": "Wermelsk." };
-
-/** Office: Niebuhrstraße 46, 45144 Essen. */
-const OFFICE = { lat: 51.4466, lng: 6.98 };
-
-/** Road distance and drive time from the office, estimated from the
-    straight line (x 1.3 for the roads, 55 km/h on average). */
-function drive(geo: { lat: number; lng: number }) {
-  const R = 6371;
-  const rad = (v: number) => (v * Math.PI) / 180;
-  const a =
-    Math.sin(rad(geo.lat - OFFICE.lat) / 2) ** 2 +
-    Math.cos(rad(OFFICE.lat)) * Math.cos(rad(geo.lat)) * Math.sin(rad(geo.lng - OFFICE.lng) / 2) ** 2;
-  const road = 2 * R * Math.asin(Math.sqrt(a)) * 1.3;
-  const five = (v: number) => Math.max(5, Math.round(v / 5) * 5);
-  return { km: five(road), min: five((road / 55) * 60) };
-}
-
-/** The service area on real municipal boundaries: every city with its own page is
-    filled and linked, the neighbours give context, a pin marks the office in Essen.
-    The frame is fitted to those cities, so a new city page widens the map by itself. */
-function regionData(): { map: ExplorerMap; cities: ExplorerCity[] } {
-  const pages = new Map(CITY_PAGES.map((c) => [c.slug, c]));
-  const linked = MAP_AREAS.filter((a) => a.slug && pages.has(a.slug));
-  const xs: number[] = [], ys: number[] = [];
-  linked.forEach((a) => Array.from(a.d.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)).forEach((m) => { xs.push(+m[1]); ys.push(+m[2]); }));
-  const pad = 36;
-  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) + pad - x0, h = Math.max(...ys) + pad - y0;
-  // the list follows CITY_PAGES; the map areas carry the outlines
-  const cities = CITY_PAGES.flatMap((c) => {
-    const a = linked.find((m) => m.slug === c.slug);
-    if (!a) return [];
-    return [{ slug: c.slug, name: c.name, label: MAP_LABEL[c.name] || c.name, plz: c.plz, districts: c.districts, response: c.responseTime, ...drive(c.geo), d: a.d, cx: a.cx, cy: a.cy }];
-  });
-  return {
-    cities,
-    map: {
-      vb: `${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`,
-      frame: { x: x0, y: y0, w, h },
-      // labels keep the size they had in the old 800-wide map, relative to the frame
-      k: w / MAP_W,
-      context: MAP_AREAS.filter((a) => !linked.includes(a)).map((a) => a.d),
-      hq: MAP_ESSEN,
-    },
-  };
-}
-
 export function RegionSection() {
   const { map, cities } = regionData();
+  // the outlines are left out on purpose: RegionExplorer loads them when the map nears the screen
   return (
     <section
       id="servicegebiet"
