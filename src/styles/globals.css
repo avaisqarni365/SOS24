@@ -9614,3 +9614,11 @@ html body main h1[class] { -webkit-hyphens: manual !important; hyphens: manual !
 @media (min-width: 1024px) {
   html body main h1[class]:not(.hero__title) { font-size: min(4.6vw, 3.6rem) !important; line-height: 1.06 !important; }
 }
+
+/* ===========================================================================
+   ANIMATIONS ONLY WHERE THEY ARE SEEN - AnimationGate marks the sections near
+   the view; every CSS animation elsewhere holds still. The looping SVG
+   illustrations restyled and re-laid-out the whole page 60 times a second
+   while off screen.
+   ========================================================================= */
+html.anim-gate section:not(.anim-on) :is(*, *::before, *::after) { animation-play-state: paused !important; }
