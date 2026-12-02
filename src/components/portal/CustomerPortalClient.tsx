@@ -234,7 +234,7 @@ function CustomerPortalInner() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-xs font-bold text-white shadow-xs transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0d8043] hover:bg-[#0a6b36] text-xs font-bold text-white shadow-xs transition"
             >
               <MessageSquare className="w-4 h-4" />
               <span>WhatsApp</span>

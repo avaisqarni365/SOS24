@@ -114,7 +114,7 @@ export default function DistrictPage({ params }: { params: { city: string; distr
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 text-sm font-bold shadow-xs transition-colors"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0d8043] hover:bg-[#0a6b36] text-white px-5 text-sm font-bold shadow-xs transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Fotos per WhatsApp</span>

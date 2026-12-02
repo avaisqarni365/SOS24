@@ -7,7 +7,7 @@ export function ApplyButtons({ what, town }: { what: string; town?: string }) {
   const a = applyLinks(what, town);
   return (
     <div className="flex flex-wrap gap-3">
-      <a href={a.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 text-sm font-bold shadow-xs transition-colors">
+      <a href={a.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0d8043] hover:bg-[#0a6b36] text-white px-5 text-sm font-bold shadow-xs transition-colors">
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         Per WhatsApp bewerben
       </a>

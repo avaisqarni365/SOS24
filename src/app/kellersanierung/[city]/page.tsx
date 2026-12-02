@@ -177,7 +177,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
                   href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 text-sm font-bold shadow-xs transition-colors"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0d8043] hover:bg-[#0a6b36] text-white px-5 text-sm font-bold shadow-xs transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Fotos per WhatsApp</span>
@@ -407,7 +407,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             </a>
           </li>
           <li>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] flex-col items-center justify-center rounded-xl bg-[#25D366] text-xs font-bold text-white">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-[52px] flex-col items-center justify-center rounded-xl bg-[#0d8043] text-xs font-bold text-white">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               WhatsApp
             </a>

@@ -232,7 +232,7 @@ export default function OnlineAppointmentBooking({ hideHeader = false, className
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                  className="min-h-[44px] bg-[#0d8043] hover:bg-[#0a6b36] text-white font-bold text-sm px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>WhatsApp-Bestätigung</span>

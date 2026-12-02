@@ -723,7 +723,7 @@ export default function GrokLeadBot() {
                 href={buildWhatsAppBridgeUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-colors shadow-sm"
+                className="flex items-center justify-center gap-1.5 bg-[#0d8043] hover:bg-[#0a6b36] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition-colors shadow-sm"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 1-Klick WhatsApp

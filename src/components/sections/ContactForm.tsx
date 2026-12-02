@@ -722,7 +722,7 @@ export default function ContactForm({ compact = false, defaultDamage, place }: C
                   <button
                     type="button"
                     onClick={handleWhatsAppSend}
-                    className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-6 py-3.5 rounded-xl shadow-sm transition-colors text-sm"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 bg-[#0d8043] hover:bg-[#0a6b36] text-white font-bold px-6 py-3.5 rounded-xl shadow-sm transition-colors text-sm"
                   >
                     <MessageSquare className="w-5 h-5" />
                     Direkt per WhatsApp senden
@@ -1100,7 +1100,7 @@ export default function ContactForm({ compact = false, defaultDamage, place }: C
                     type="button"
                     onClick={handleWhatsAppSend}
                     disabled={!formData.name || !formData.phone}
-                    className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold px-6 py-4 rounded-xl shadow-sm transition-colors text-sm"
+                    className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 bg-[#0d8043] hover:bg-[#0a6b36] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold px-6 py-4 rounded-xl shadow-sm transition-colors text-sm"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Direkt per WhatsApp senden</span>

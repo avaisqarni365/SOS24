@@ -388,7 +388,7 @@ export default function QuoteCalculator() {
                 href={`https://wa.me/${COMPANY.whatsappNumber}?text=${whatsappSummary}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold px-5 py-3.5 rounded-xl transition-colors text-sm shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#0d8043] hover:bg-[#0a6b36] text-white font-bold px-5 py-3.5 rounded-xl transition-colors text-sm shadow-sm"
               >
                 <MessageSquare className="w-4 h-4" />
                 Aufmaß per WhatsApp senden &amp; Vor-Ort-Termin buchen

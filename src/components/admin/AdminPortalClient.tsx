@@ -2799,7 +2799,7 @@ export default function AdminPortalClient() {
                     href={`https://wa.me/${curLead.phone.replace(/[^\d]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-[#25D366] hover:bg-[#1ebe5d] text-white px-3 py-2 rounded-xl"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-[#0d8043] hover:bg-[#0a6b36] text-white px-3 py-2 rounded-xl"
                   >
                     <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                     <span>WhatsApp</span>
@@ -3190,7 +3190,7 @@ export default function AdminPortalClient() {
               <button
                 type="button"
                 onClick={() => sendHandoverWhatsApp(curLead)}
-                className="w-full min-h-[46px] bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2"
+                className="w-full min-h-[46px] bg-[#0d8043] hover:bg-[#0a6b36] text-white font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4 shrink-0" />
                 <span>{t("Checkliste per WhatsApp an Inhaber senden", "Send Handover Checklist via WhatsApp")}</span>
