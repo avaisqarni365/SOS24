@@ -24,8 +24,10 @@ function fit(el: HTMLElement) {
   const avail = el.clientWidth;
   if (!avail) return; // hidden (an inactive tab): fitted when shown
   set(el, "white-space", "nowrap");
-  const natural = parseFloat(getComputedStyle(el).fontSize);
-  const need = el.scrollWidth;
+  decide(el, avail, parseFloat(getComputedStyle(el).fontSize), el.scrollWidth);
+}
+
+function decide(el: HTMLElement, avail: number, natural: number, need: number) {
   if (need <= avail + 1) return; // already one line
   const size = Math.floor(natural * (avail / need) * 0.98);
   const min = minSize(el);
@@ -39,6 +41,40 @@ function fit(el: HTMLElement) {
 }
 
 /**
+ * Fits all headings in a few passes. Every read of a size after a style
+ * write makes the browser lay out the whole page again, and fitting one
+ * heading after the other did that twice per heading (about 110 ms on a
+ * slower phone for the home page). So all headings are measured together.
+ * A heading whose box changes width once headings go on one line (cards in
+ * a grid that sizes its columns by their content) depends on its
+ * neighbours; those few are fitted one after another afterwards, as before.
+ */
+function fitAll(els: HTMLElement[]) {
+  els.forEach((el) => {
+    set(el, "font-size", null);
+    set(el, "white-space", null);
+  });
+  const avail = els.map((el) => el.clientWidth);
+  // hidden (an inactive tab): fitted when shown
+  const shown = els.filter((_, i) => avail[i] > 0);
+  const room = avail.filter((w) => w > 0);
+  shown.forEach((el) => set(el, "white-space", "nowrap"));
+  const m = shown.map((el) => ({
+    width: el.clientWidth,
+    natural: parseFloat(getComputedStyle(el).fontSize),
+    need: el.scrollWidth,
+  }));
+  const later: HTMLElement[] = [];
+  shown.forEach((el, i) => {
+    if (Math.abs(m[i].width - room[i]) > 1) later.push(el);
+    else decide(el, room[i], m[i].natural, m[i].need);
+  });
+  // back to where the one-by-one fit starts, then each in turn
+  later.forEach((el) => set(el, "white-space", null));
+  later.forEach(fit);
+}
+
+/**
  * Every section heading on one line: a heading that would wrap is set a little
  * smaller until it fits the column, down to a readable minimum; only a
  * heading too long even then wraps. Refits on resize, after the web fonts
@@ -47,13 +83,14 @@ function fit(el: HTMLElement) {
 export default function HeadingFit() {
   useEffect(() => {
     let t = 0;
-    const run = () => document.querySelectorAll<HTMLElement>(SELECTOR).forEach(fit);
+    const run = () => fitAll(Array.from(document.querySelectorAll<HTMLElement>(SELECTOR)));
     const later = () => {
       window.clearTimeout(t);
       t = window.setTimeout(run, 120);
     };
     run();
-    document.fonts?.ready.then(run).catch(() => {});
+    // fonts still on their way: fit again once they are in (already loaded: that run would repeat this one)
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(run).catch(() => {});
     window.addEventListener("resize", later);
     window.addEventListener("sos-i18n", later);
     return () => {

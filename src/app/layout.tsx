@@ -49,6 +49,9 @@ const latex = localFont({
   ],
   variable: "--font-latex",
   display: "swap",
+  // no page renders text in it (checked on all sitemap pages), so it must not
+  // take 141 KB of high-priority bandwidth from the first paint on every page
+  preload: false,
 });
 
 export const metadata: Metadata = {

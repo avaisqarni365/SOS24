@@ -15,6 +15,8 @@ const FILMS: { src: string }[] = [
   ...Object.values(SERVICE_FILMS).map((f) => ({ src: f.src })),
 ];
 const POSTER = "/media/hero-cine-tall.webp";
+/** where the framed film is shown (globals.css, .hero-cine__frame); elsewhere it stays empty */
+const FRAME_MEDIA = "(min-aspect-ratio: 4/5) and (min-width: 1100px)";
 
 /**
  * The cinematic first frame: two films run silently, one after the other,
@@ -22,10 +24,13 @@ const POSTER = "/media/hero-cine-tall.webp";
  * sharp in a portrait frame on the right, with the same film softly blurred
  * as the backdrop (a 432px-wide film stretched over a desktop would blur by
  * itself). Both videos are written into the page the way iPhones start one
- * by themselves (autoplay, muted, playsinline), so they run before any
- * script. The script only steps in where a browser holds them back: it
- * retries on the first real tap (iOS Low Power Mode allows playback only
- * from a tap) and drives the pause / play button.
+ * by themselves (autoplay, muted, playsinline), so a source is all they need
+ * to run. That source is given once the page has loaded: the 1.2 MB film
+ * otherwise took the bandwidth of a phone from the stylesheet and the heading
+ * (the poster covers the moment), and the framed film gets one only where
+ * the frame is shown, since a hidden <video src> downloads all the same.
+ * The script also retries on the first real tap (iOS Low Power Mode allows
+ * playback only from a tap) and drives the pause / play button.
  */
 export default function HeroCine() {
   const back = useRef<HTMLVideoElement>(null);
@@ -45,7 +50,8 @@ export default function HeroCine() {
     const start = () => {
       if (!wanted.current) return;
       vids.forEach((v) => {
-        if (v.paused) v.play().catch(() => {
+        // a film without a source (the hidden frame on phones) has nothing to play
+        if (v.paused && v.getAttribute("src")) v.play().catch(() => {
           /* held back (Low Power Mode): the next tap tries again */
         });
       });
@@ -77,8 +83,34 @@ export default function HeroCine() {
     window.addEventListener("scroll", onTap, { passive: true });
     document.addEventListener("visibilitychange", onTap);
     if (vids.some((v) => !v.paused)) setPlaying(true);
-    start();
+
+    // the films get their source after the page has loaded
+    const wide = window.matchMedia(FRAME_MEDIA);
+    const feed = () => {
+      [back.current, wide.matches ? frame.current : null].forEach((v) => {
+        if (v && !v.getAttribute("src")) {
+          v.dataset.film = "0";
+          v.src = FILMS[0].src;
+        }
+      });
+      start();
+    };
+    let timer = 0;
+    const onLoad = () => {
+      timer = window.setTimeout(feed, 0);
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    // a window widened into the framed layout: the framed film gets its source then
+    const onWide = () => {
+      if (document.readyState === "complete") feed();
+    };
+    wide.addEventListener?.("change", onWide);
+
     return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", onLoad);
+      wide.removeEventListener?.("change", onWide);
       vids.forEach((v) => {
         v.removeEventListener("ended", onEnded);
         v.removeEventListener("playing", onPlay);
@@ -98,7 +130,7 @@ export default function HeroCine() {
     const vids = [back.current, frame.current].filter((v): v is HTMLVideoElement => !!v);
     if (vids.every((v) => v.paused)) {
       wanted.current = true;
-      vids.forEach((v) => v.play().catch(() => {}));
+      vids.forEach((v) => v.getAttribute("src") && v.play().catch(() => {}));
     } else {
       wanted.current = false;
       vids.forEach((v) => v.pause());
@@ -116,7 +148,6 @@ export default function HeroCine() {
       poster={POSTER}
       disablePictureInPicture
       disableRemotePlayback
-      src={FILMS[0].src}
       data-film="0"
     />
   );
