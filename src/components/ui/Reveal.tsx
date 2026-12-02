@@ -34,11 +34,18 @@ export default function Reveal() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     const fold = window.innerHeight;
+    // all positions first, then the classes: reading one position after
+    // another class change made the browser lay out the page again each time
     const seen = new Set<Element>();
+    const items: HTMLElement[] = [];
     document.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => {
       if (seen.has(el) || el.closest(".hero, .rv")) return;
       seen.add(el);
-      if (el.getBoundingClientRect().top < fold) return; // already in view: no animation
+      items.push(el);
+    });
+    const below = items.filter((el) => el.getBoundingClientRect().top >= fold); // in view on load: no animation
+    below.forEach((el) => {
+      if (el.parentElement?.closest(".rv")) return; // inside a block that already fades in
       // siblings in a row arrive one after another
       const i = Array.prototype.indexOf.call(el.parentElement?.children ?? [], el);
       el.style.setProperty("--rv-delay", `${Math.min(i, 5) * 70}ms`);

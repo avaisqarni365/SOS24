@@ -8,19 +8,30 @@ import { usePathname } from "next/navigation";
 const MIN_EM = 30;
 const SELECTOR = "main p, main li, main dd, main blockquote";
 
-function fit(el: HTMLElement) {
-  el.style.removeProperty("text-align");
-  if (getComputedStyle(el).textAlign !== "justify") return;
-  const size = parseFloat(getComputedStyle(el).fontSize) || 16;
-  if (el.clientWidth / size < MIN_EM) {
-    el.style.setProperty("text-align", "start", "important");
-    return;
-  }
-  // justified and wide enough: it must be able to break long German words
-  if (getComputedStyle(el).hyphens !== "auto") {
-    el.style.setProperty("hyphens", "auto", "important");
-    el.style.setProperty("-webkit-hyphens", "auto", "important");
-  }
+/**
+ * One pass to reset, one to measure, one to write: checking paragraph after
+ * paragraph made the browser lay out the page again for each of them.
+ */
+function fitAll(els: HTMLElement[]) {
+  els.forEach((el) => el.style.removeProperty("text-align"));
+  const m = els.map((el) => {
+    const cs = getComputedStyle(el);
+    if (cs.textAlign !== "justify") return null;
+    return { size: parseFloat(cs.fontSize) || 16, hyphens: cs.hyphens, width: el.clientWidth };
+  });
+  els.forEach((el, i) => {
+    const x = m[i];
+    if (!x) return;
+    if (x.width / x.size < MIN_EM) {
+      el.style.setProperty("text-align", "start", "important");
+      return;
+    }
+    // justified and wide enough: it must be able to break long German words
+    if (x.hyphens !== "auto") {
+      el.style.setProperty("hyphens", "auto", "important");
+      el.style.setProperty("-webkit-hyphens", "auto", "important");
+    }
+  });
 }
 
 /**
@@ -34,7 +45,7 @@ export default function JustifyFit() {
     let frame = 0;
     const run = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => document.querySelectorAll<HTMLElement>(SELECTOR).forEach(fit));
+      frame = requestAnimationFrame(() => fitAll(Array.from(document.querySelectorAll<HTMLElement>(SELECTOR))));
     };
     run();
     document.fonts?.ready.then(run);

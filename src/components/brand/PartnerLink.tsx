@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PARTNER_URL } from "@/lib/site";
+import { PARTNER_URL } from "@/lib/partner";
 
 /** A link to our partner page at SchimmelPeter, in a new tab. */
 export function PartnerLink({ children, className = "", label }: { children: ReactNode; className?: string; label?: string }) {

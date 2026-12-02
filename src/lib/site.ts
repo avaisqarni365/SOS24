@@ -3,7 +3,8 @@ import { SERVICE_PAGES, CITY_PAGES } from "@/data/seo-pages";
 
 export const SITE_URL = "https://sos-abdichtung.de";
 export const SITE_NAME = "sos-abdichtung";
-export const PARTNER_URL = "https://www.schimmelpeter.de/partner/wuppertal-kellersanierung";
+import { PARTNER_URL } from "@/lib/partner";
+export { PARTNER_URL };
 export { FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/social";
 import { FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/social";
 
