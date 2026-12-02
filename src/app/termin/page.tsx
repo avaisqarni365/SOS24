@@ -186,7 +186,7 @@ export default function TerminPage() {
                   href={COMPANY_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-sm sm:text-base flex items-center justify-center gap-2 shadow-xs transition-colors"
+                  className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0d8043] hover:bg-[#0a6b36] text-white font-black text-sm sm:text-base flex items-center justify-center gap-2 shadow-xs transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp Chat</span>
