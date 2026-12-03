@@ -25,6 +25,13 @@ const STEPS: { title: string; text: string }[] = [
   },
 ];
 
+/** A QR code per Google profile, so a customer reading this on a computer can
+    open the review on the phone they are signed in with (public/img/qr). */
+const QR: Record<string, string> = {
+  [COMPANY_INFO.reviewUrl]: "/img/qr/google-bewertung-essen.svg",
+  "https://g.page/r/CY7iwt0xwqyDECE/review": "/img/qr/google-bewertung-bergisches-land.svg",
+};
+
 export default function ReviewSteps({ reviewUrl, place }: { reviewUrl: string; place: string }) {
   const questions = [
     "Was war das Problem? Zum Beispiel ein feuchter Keller, Schimmel oder ein Riss in der Wand.",
@@ -42,6 +49,16 @@ export default function ReviewSteps({ reviewUrl, place }: { reviewUrl: string; p
         Jetzt bei Google bewerten <span aria-hidden="true" className="ml-2">→</span>
       </a>
       <p className="mt-3 text-sm text-[var(--ink-soft)]">{hy("Der Link öffnet Google. Sie brauchen dafür ein Google-Konto.")}</p>
+      {QR[reviewUrl] ? (
+        // on a phone the button is the way; the code is for a computer screen
+        <div className="mt-6 hidden items-center gap-5 rounded-2xl border border-[var(--line)] p-4 sm:flex">
+          <img src={QR[reviewUrl]} width={160} height={160} alt="QR-Code zur Google-Bewertung" className="shrink-0 rounded-lg" />
+          <p className="text-[1.0625rem] leading-normal">
+            <strong>Sie lesen am Computer?</strong>{" "}
+            {hy("Halten Sie die Kamera Ihres Handys auf den Code. Dann öffnet sich die Bewertung direkt auf dem Handy, mit dem Sie bei Google angemeldet sind.")}
+          </p>
+        </div>
+      ) : null}
 
       <h2 className="sc-display mt-12 text-2xl sm:text-3xl">So geht es, in vier Schritten</h2>
       <ol className="mt-5 grid gap-4">
