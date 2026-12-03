@@ -7,6 +7,13 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { SERVICE_PAGES, CITY_PAGES } from "../src/data/seo-pages.ts";
 import { ESSEN_DISTRICTS } from "../src/data/essen-districts.ts";
+import { BOCHUM_DISTRICTS } from "../src/data/districts/bochum.ts";
+import { DUISBURG_DISTRICTS } from "../src/data/districts/duisburg.ts";
+import { DORTMUND_DISTRICTS } from "../src/data/districts/dortmund.ts";
+import { DUESSELDORF_DISTRICTS } from "../src/data/districts/duesseldorf.ts";
+
+/* Keep in step with src/data/city-districts.ts (that file uses the @/ alias, which node cannot load here). */
+const DISTRICTS = { essen: ESSEN_DISTRICTS, bochum: BOCHUM_DISTRICTS, duisburg: DUISBURG_DISTRICTS, dortmund: DORTMUND_DISTRICTS, duesseldorf: DUESSELDORF_DISTRICTS };
 
 const OUT = path.resolve(process.argv[2] || "out");
 const SITE = readFileSync("src/lib/site.ts", "utf8").match(/SITE_URL = "([^"]+)"/)?.[1] ?? "";
@@ -199,15 +206,16 @@ for (const c of CITY_PAGES) {
   const n = words(own);
   if (n < THIN_WORDS) warn(`/kellersanierung/${c.slug}/`, `thin: ${n} words of its own (aim for ${THIN_WORDS}+)`);
 }
-// The Essen district pages: the same rule, and each must name its district in title and h1.
-for (const d of ESSEN_DISTRICTS) {
-  const route = `/kellersanierung/essen/${d.slug}/`;
+// The district pages: the same rule, and each must name its district in title and h1.
+for (const [city, list] of Object.entries(DISTRICTS)) for (const d of list) {
+  const route = `/kellersanierung/${city}/${d.slug}/`;
   const own = [d.lede, ...d.factors.map((l) => `${l.name} ${l.text}`), ...d.sections.flatMap((s) => [s.heading, ...s.paragraphs]), ...d.faqs.flatMap((f) => [f.q, f.a])].join(" ");
   const n = words(own);
   if (n < THIN_WORDS) err(route, `thin: ${n} words of its own (needs ${THIN_WORDS}+)`);
   if (!htmlByRoute.has(route)) err(route, "district page was not built");
   if (!d.title.includes(d.name) || !d.h1.includes(d.name)) err(route, `district "${d.name}" missing in title or h1`);
-  if (!(htmlByRoute.get("/kellersanierung/essen/") ?? "").includes(`href="${route}"`)) err(route, "not linked from the Essen page");
+  if (!(htmlByRoute.get(`/kellersanierung/${city}/`) ?? "").includes(`href="${route}"`)) err(route, "not linked from its town page");
+  for (const n of d.nearby) if (!list.some((x) => x.slug === n)) err(route, `nearby "${n}" is not a district page of ${city}`);
 }
 
 // ------------------------------------------------------------ report

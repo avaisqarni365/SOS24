@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_PAGES, CITY_PAGES } from "@/data/seo-pages";
 import { FILM_PAGES } from "@/data/films";
-import { ESSEN_DISTRICTS } from "@/data/essen-districts";
+import { ALL_DISTRICTS } from "@/data/city-districts";
 import { JOB_ROLES } from "@/data/jobs";
 import { abs } from "@/lib/site";
 
@@ -23,8 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...ESSEN_DISTRICTS.map((d) => ({
-      url: abs(`/kellersanierung/essen/${d.slug}/`),
+    ...ALL_DISTRICTS.map(({ city, d }) => ({
+      url: abs(`/kellersanierung/${city}/${d.slug}/`),
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
