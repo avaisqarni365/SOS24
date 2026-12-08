@@ -171,14 +171,15 @@ const robots = existsSync(path.join(OUT, "robots.txt")) ? readFileSync(path.join
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) err("/robots.txt", "no Sitemap line for the site");
 if (!existsSync(path.join(OUT, "llms.txt"))) warn("/llms.txt", "missing");
 
-// ------------------------------------------------------------ unpublished address
-// The Wuppertal address is only for the SchimmelPeter partner listing, never on this site.
+// ------------------------------------------------------------ Wuppertal address (NAP)
+// The Wuppertal location is published (owner's decision, 2026-12-08) and must read exactly as in
+// its Google Business Profile and on the SchimmelPeter partner page: "Remscheider Str. 45".
 for (const [route, html] of htmlByRoute) {
-  if (/Remscheider Str/i.test(html)) err(route, "shows the Wuppertal partner address (Remscheider Str.), which must not be published");
+  if (/Remscheider Stra(?:ß|ss)e\s*45|Remscheider Str\.?\s*4[0-46-9]/i.test(html)) err(route, "writes the Wuppertal address differently from \"Remscheider Str. 45\" (NAP must match the Google profile)");
 }
 for (const f of ["llms.txt", "llms-full.txt", "i18n/en.json"]) {
   const p = path.join(OUT, f);
-  if (existsSync(p) && /Remscheider Str/i.test(readFileSync(p, "utf8"))) err(`/${f}`, "contains the Wuppertal partner address");
+  if (existsSync(p) && /Remscheider Stra(?:ß|ss)e\s*45|Remscheider Str\.?\s*4[0-46-9]/i.test(readFileSync(p, "utf8"))) err(`/${f}`, "writes the Wuppertal address differently from \"Remscheider Str. 45\"");
 }
 
 // ------------------------------------------------------------ thin city pages

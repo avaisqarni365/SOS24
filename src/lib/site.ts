@@ -20,7 +20,7 @@ export const OG_IMAGE = {
 export const abs = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 /** The Essen Google Business Profile on Google Maps (cid from g.page/r/CQzHYAe67UCTEBM). */
-export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=10610742105328371468";
+export const GOOGLE_PROFILE_URL = LOCATIONS[0].mapsUrl;
 
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -80,9 +80,23 @@ export function businessNode() {
     ],
     memberOf: { "@type": "Organization", name: "SchimmelPeter®", url: "https://www.schimmelpeter.de" },
     // the Essen Google Business Profile (its review link is COMPANY_INFO.reviewUrl), so Google ties
-    // the site to the profile. The Bergisches Land profile carries the unpublished Wuppertal address
-    // and stays out of this node.
+    // the site to the profile; the Wuppertal location with its own profile is the department below
     hasMap: GOOGLE_PROFILE_URL,
+    department: LOCATIONS.slice(1).map((l) => ({
+      "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
+      "@id": `${SITE_URL}/#${l.key}`,
+      name: `sos-abdichtung ${l.locality}`,
+      url: abs(`/kellersanierung/${l.key}/`),
+      telephone: l.phoneTel,
+      email: COMPANY_INFO.email,
+      image: `${SITE_URL}/img/gallery/shahzad-mahmood-480.webp`,
+      address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.locality, postalCode: l.postalCode, addressCountry: "DE" },
+      geo: { "@type": "GeoCoordinates", latitude: l.geo.lat, longitude: l.geo.lng },
+      hasMap: l.mapsUrl,
+      sameAs: [l.mapsUrl, PARTNER_URL],
+      priceRange: "€€",
+      parentOrganization: { "@id": BUSINESS_ID },
+    })),
     sameAs: [GOOGLE_PROFILE_URL, PARTNER_URL, FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, TIKTOK_URL],
     // the categories of the Google Business Profile, as far as the work is what we do
     knowsAbout: [

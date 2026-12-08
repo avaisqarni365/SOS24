@@ -6171,6 +6171,12 @@ html[data-theme="dark"] .steps4__btn-i { background: rgb(255 255 255 / 0.08); co
 .site-footer__addr { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.9rem; font-style: normal; font-size: 0.88rem; font-weight: 600; color: #22344d; }
 .site-footer__addr :is(span, a) { display: inline-flex; align-items: center; gap: 0.4rem; }
 .site-footer__addr svg { flex: none; width: 1rem; height: 1rem; color: var(--pw-accent); }
+/* a location line wraps as running text (icon on the left), not as three flex columns */
+.site-footer__addr .site-footer__loc { align-items: flex-start; }
+.site-footer__addr .site-footer__loc > svg { margin-top: 0.2em; }
+.site-footer__addr .site-footer__loc > span { display: block; }
+.site-footer__addr .site-footer__loc > span > a:first-child { display: inline; }
+.site-footer__addr .site-footer__loc > span > a[href^="tel:"] { white-space: nowrap; vertical-align: top; }
 
 /* one panel of links */
 .site-footer__links {

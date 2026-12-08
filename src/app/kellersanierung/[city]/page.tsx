@@ -215,7 +215,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
                           sos-abdichtung, {location.street}, {location.postalCode} {location.locality}
                           <br />
                           <a
-                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`SOS Abdichtung, ${location.street}, ${location.postalCode} ${location.locality}`)}`}
+                            href={location.mapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline underline-offset-2"
