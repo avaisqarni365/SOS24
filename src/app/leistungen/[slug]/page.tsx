@@ -24,6 +24,7 @@ import { KIT } from "@/data/kit";
 import { servicePage } from "@/data/page-overrides";
 import PagePhotos from "@/components/seo/PagePhotos";
 import { SERVICE_PAGES, CITY_PAGES } from "@/data/seo-pages";
+import { ESSEN_DISTRICTS } from "@/data/essen-districts";
 import { BUSINESS_ID, WEBSITE_ID, abs, businessNode, websiteNode, breadcrumbNode, faqNode, OG_IMAGE } from "@/lib/site";
 
 
@@ -183,6 +184,12 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                   ? { href: `/kellersanierung/${c.slug}/#${page.slug}`, label: `${page.navTitle} ${c.name}`, sub: `Reaktion ${c.responseTime}` }
                   : { href: `/kellersanierung/${c.slug}/`, label: c.name, sub: `Reaktion ${c.responseTime}` },
               )}
+            />
+            {/* Essen, where we are based, has a page per district: linked from every service, so
+                they are not orphans reached only through the Essen city page */}
+            <LinkGrid
+              title="In Essen, Stadtteil für Stadtteil"
+              links={ESSEN_DISTRICTS.map((d) => ({ href: `/kellersanierung/essen/${d.slug}/`, label: `Essen-${d.name}`, sub: d.plz.join(" · ") }))}
             />
           </div>
         </section>

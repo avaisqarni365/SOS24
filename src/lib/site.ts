@@ -19,6 +19,9 @@ export const OG_IMAGE = {
 
 export const abs = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
+/** The Essen Google Business Profile on Google Maps (cid from g.page/r/CQzHYAe67UCTEBM). */
+export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=10610742105328371468";
+
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -76,7 +79,11 @@ export function businessNode() {
       { "@type": "State", name: "Nordrhein-Westfalen" },
     ],
     memberOf: { "@type": "Organization", name: "SchimmelPeter®", url: "https://www.schimmelpeter.de" },
-    sameAs: [PARTNER_URL, FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, TIKTOK_URL],
+    // the Essen Google Business Profile (its review link is COMPANY_INFO.reviewUrl), so Google ties
+    // the site to the profile. The Bergisches Land profile carries the unpublished Wuppertal address
+    // and stays out of this node.
+    hasMap: GOOGLE_PROFILE_URL,
+    sameAs: [GOOGLE_PROFILE_URL, PARTNER_URL, FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, TIKTOK_URL],
     // the categories of the Google Business Profile, as far as the work is what we do
     knowsAbout: [
       "Bautenschutz",
