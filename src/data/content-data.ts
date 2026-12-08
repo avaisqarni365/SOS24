@@ -33,10 +33,11 @@ export const COMPANY_INFO = {
 };
 
 /**
- * The location shown on the website, with its address and phone, exactly as in the Google Business
- * Profile: Google trusts a local business whose name, address and phone (NAP) agree everywhere.
- * Essen is the registered office (Impressum). The Wuppertal address is only for the SchimmelPeter
- * partner listing and is deliberately not published here.
+ * The locations shown on the website, each with its address and phone exactly as in its Google
+ * Business Profile: Google trusts a local business whose name, address and phone (NAP) agree
+ * everywhere. Essen is the registered office (Impressum). Wuppertal is the location of the
+ * Bergisches Land profile, as on the SchimmelPeter partner page. mapsUrl is the profile on Google
+ * Maps (its cid, resolved from the g.page review link).
  */
 export const LOCATIONS = [
   {
@@ -48,6 +49,18 @@ export const LOCATIONS = [
     phoneDisplay: "+49 (0)172 2064177",
     phoneTel: "+491722064177",
     geo: { lat: 51.4429, lng: 6.9806 },
+    mapsUrl: "https://maps.google.com/?cid=10610742105328371468",
+  },
+  {
+    key: "wuppertal",
+    label: "Wuppertal",
+    street: "Remscheider Str. 45",
+    postalCode: "42369",
+    locality: "Wuppertal",
+    phoneDisplay: "+49 (0)202 57491115",
+    phoneTel: "+4920257491115",
+    geo: { lat: 51.2238, lng: 7.1987 },
+    mapsUrl: "https://maps.google.com/?cid=9488172034392515214",
   },
 ] as const;
 
