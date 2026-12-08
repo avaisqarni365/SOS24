@@ -107,9 +107,9 @@ export default function Footer() {
           <div className="site-footer__legal">
             <p>
               © 2026 sos-abdichtung · Inh. {COMPANY_INFO.owner} · <a href="/impressum/">Impressum</a> ·{" "}
-              <a href="/datenschutz/">Datenschutz</a> · <ConsentSettingsLink /> · <a href="/mein-auftrag/">Mein Auftrag</a> ·{" "}
+              <a href="/datenschutz/">Datenschutz</a> · <ConsentSettingsLink /> · <a href="/mein-auftrag/" rel="nofollow">Mein Auftrag</a> ·{" "}
               <a href="/bewertung/">Bewertung schreiben</a> ·{" "}
-              <a href="/admin/">Mitarbeiter-Login</a>
+              <a href="/admin/" rel="nofollow">Mitarbeiter-Login</a>
             </p>
             <p>
               <PartnerLink>SchimmelPeter®</PartnerLink> ist eine Marke der SchimmelPeter GmbH.
