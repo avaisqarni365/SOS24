@@ -1,5 +1,11 @@
 export const GA_TRACKING_ID = "G-X723SXRK6F";
 
+/** The Google Ads tag (AW-…) from Ads → Goals → Conversions → the conversion's tag setup.
+    Empty: only Google Analytics runs, and Ads sees conversions imported from it. */
+export const ADS_ID = "";
+/** Ads conversion label per event (the part after "AW-…/" in the conversion's send_to). */
+export const ADS_LABELS: Partial<Record<"generate_lead" | "phone_click" | "whatsapp_click", string>> = {};
+
 /**
  * Dispatches custom conversion events to Google Analytics 4 (GA4).
  */
@@ -9,6 +15,9 @@ export function trackConversion(eventName: string, params?: Record<string, any>)
       ...params,
       timestamp: new Date().toISOString(),
     });
+    // the same conversion straight to Google Ads, when its tag and a label for this event are set
+    const label = ADS_LABELS[eventName as keyof typeof ADS_LABELS];
+    if (ADS_ID && label) (window as any).gtag("event", "conversion", { send_to: `${ADS_ID}/${label}` });
   }
 }
 
