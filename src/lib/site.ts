@@ -86,6 +86,8 @@ export function businessNode() {
       "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
       "@id": `${SITE_URL}/#${l.key}`,
       name: `sos-abdichtung ${l.locality}`,
+      // the name the Google Business Profile carries for this location
+      ...(l.profileName ? { alternateName: l.profileName } : {}),
       url: abs(`/kellersanierung/${l.key}/`),
       telephone: l.phoneTel,
       email: COMPANY_INFO.email,
