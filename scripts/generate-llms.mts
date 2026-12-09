@@ -1,7 +1,7 @@
 // Writes public/llms.txt and public/llms-full.txt from the same data files the pages render, so the
 // two can never disagree. Runs before every build (see package.json).
 import { writeFileSync } from "node:fs";
-import { COMPANY_INFO, FAQS } from "../src/data/content-data.ts";
+import { COMPANY_INFO, FAQS, LOCATIONS } from "../src/data/content-data.ts";
 import { SERVICE_PAGES, CITY_PAGES } from "../src/data/seo-pages.ts";
 import { PHASES } from "../src/data/proof.ts";
 import { FILM_PAGES } from "../src/data/films.ts";
@@ -18,6 +18,9 @@ const lines: string[] = [
   `- Inhaber: ${COMPANY_INFO.owner}`,
   `- Sitz: ${COMPANY_INFO.street}, ${COMPANY_INFO.city}`,
   `- Telefon: ${COMPANY_INFO.phoneDisplay}`,
+  // every further location (Wuppertal) with its own address, number and Google profile, as in the footer
+  ...LOCATIONS.slice(1).map((l) => `- Standort ${l.locality}: ${l.street}, ${l.postalCode} ${l.locality}, Telefon ${l.phoneDisplay}, Google-Profil: ${l.mapsUrl}`),
+  `- Google-Profil Essen: ${LOCATIONS[0].mapsUrl}`,
   `- E-Mail: ${COMPANY_INFO.email}`,
   `- Servicegebiet: ${CITY_PAGES.map((c) => c.name).join(", ")}`,
   "- Feuchtemessung vor Ort: kostenlos und unverbindlich",
