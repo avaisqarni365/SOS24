@@ -30,7 +30,7 @@ const lines: string[] = [
   "- Ausführung von innen, keine Erdarbeiten, kein Aufgraben des Gartens oder Pflasters erforderlich",
   "- Steuerbonus: Handwerkerleistung nach § 35a EStG – 20 % der Lohnkosten (bis zu 1.200 €/Jahr) direkt von der Einkommensteuer absetzbar",
   `- Anfrage: Online-Formular (${SITE}/kontakt/), Online-Wunschtermin für die kostenlose Messung (${SITE}/termin/), WhatsApp oder telefonisch unter +49 172 2064177; Rückruf in der Regel am selben Werktag`,
-  "- Öffnungszeiten: Mo–Fr 08:00–18:00 Uhr, Sa 09:00–14:00 Uhr",
+  ...LOCATIONS.map((l) => `- Öffnungszeiten ${l.locality}: ${l.hoursDisplay.replace(" · ", ", ")}`),
   "",
   "## Leistungen",
   `- [Alle Leistungen im Überblick, mit Wegweiser von Anzeichen zu Verfahren](${SITE}/leistungen/)`,
