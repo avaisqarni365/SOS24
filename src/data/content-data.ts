@@ -37,7 +37,8 @@ export const COMPANY_INFO = {
  * Business Profile: Google trusts a local business whose name, address and phone (NAP) agree
  * everywhere. Essen is the registered office (Impressum). Wuppertal is the location of the
  * Bergisches Land profile, as on the SchimmelPeter partner page. mapsUrl is the profile on Google
- * Maps (its cid, resolved from the g.page review link).
+ * Maps (its cid, resolved from the g.page review link), profileName the name it carries there
+ * (both checked on Google Maps 2026-12-09).
  */
 export const LOCATIONS = [
   {
@@ -50,6 +51,7 @@ export const LOCATIONS = [
     phoneTel: "+491722064177",
     geo: { lat: 51.4429, lng: 6.9806 },
     mapsUrl: "https://maps.google.com/?cid=10610742105328371468",
+    profileName: "SOS-Abdichtung",
   },
   {
     key: "wuppertal",
@@ -61,6 +63,7 @@ export const LOCATIONS = [
     phoneTel: "+4920257491115",
     geo: { lat: 51.2238, lng: 7.1987 },
     mapsUrl: "https://maps.google.com/?cid=9488172034392515214",
+    profileName: "Schimmelpeter Wuppertal",
   },
 ] as const;
 
