@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/datenschutz/" },
   title: "Datenschutzerklärung | sos-abdichtung",
   description:
-    "Datenschutzerklärung von sos-abdichtung: Hosting, Anfragen und Termine über Google Workspace, Google Analytics nur mit Einwilligung, Ihre Rechte.",
+    "Datenschutzerklärung von sos-abdichtung: Hosting, Anfragen und Termine über Google Workspace, Google Analytics und Google Ads nur mit Einwilligung, Ihre Rechte.",
 };
 
 export default function DatenschutzPage() {
@@ -29,8 +29,8 @@ export default function DatenschutzPage() {
         <h2>2. Das Wichtigste in Kürze</h2>
         <ul>
           <li>
-            Google Analytics wird nur geladen, wenn Sie dem ausdrücklich zustimmen. Ohne Zustimmung setzt diese Website
-            keine Cookies.
+            Google Analytics und Google Ads werden nur geladen, wenn Sie dem ausdrücklich zustimmen. Ohne Zustimmung
+            setzt diese Website keine Cookies.
           </li>
           <li>
             Seitenaufrufe zählen wir selbst, ohne Cookies und ohne Kennung: gespeichert wird nur ein Tageszähler je
@@ -70,7 +70,8 @@ export default function DatenschutzPage() {
         <p>
           Wenn Sie die Sprache, die Darstellung (hell oder dunkel), die Farbe oder die Schriftgröße umstellen, merkt sich
           Ihr Browser diese Auswahl (Einträge „sos_lang“, „sos_theme“, „sos_color“ und „sos_text“ im lokalen Speicher).
-          Ebenso merkt er sich Ihre Antwort auf die Frage nach Google Analytics („sos_consent“). Wenn Sie eine Anfrage
+          Ebenso merkt er sich Ihre Antwort auf die Frage nach Google Analytics und Google Ads („sos_consent“,
+          „sos_consent_v“). Wenn Sie eine Anfrage
           senden, legt die Website zudem eine Kopie Ihrer Angaben in Ihrem Browser ab („sos_abdichtung_workspace_v2“),
           damit Sie Ihren Vorgang auf diesem Gerät wiederfinden. Diese Einträge werden nicht an uns übertragen. Sie sind
           für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können sie jederzeit über
@@ -152,7 +153,7 @@ export default function DatenschutzPage() {
       </section>
 
       <section id="analyse">
-        <h2>8. Webanalyse mit Google Analytics (nur mit Ihrer Einwilligung)</h2>
+        <h2>8. Webanalyse und Anzeigenmessung mit Google (nur mit Ihrer Einwilligung)</h2>
         <p>
           Wenn Sie zustimmen, nutzen wir Google Analytics 4, einen Dienst der Google Ireland Limited, Gordon House,
           Barrow Street, Dublin 4, Irland. Google Analytics erfasst, welche Seiten Sie aufrufen, wie Sie auf unsere
@@ -163,8 +164,15 @@ export default function DatenschutzPage() {
           Anzeigen Anfragen bringen.
         </p>
         <p>
+          Mit derselben Einwilligung messen wir mit Google Ads (ebenfalls Google Ireland Limited), ob ein Besuch über
+          eine unserer Anzeigen zu einer Anfrage, einem Anruf oder einer WhatsApp-Nachricht geführt hat
+          (Conversion-Messung). Dafür kann Google Cookies setzen („_gcl_…“, gespeichert bis zu 90 Tage). Wir nutzen
+          die Daten nicht für personalisierte Werbung (Remarketing). Bei jedem Aufruf teilt die Website Google mit, wozu
+          Sie eingewilligt haben (Google-Einwilligungsmodus, „Consent Mode“).
+        </p>
+        <p>
           Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung wird
-          Google Analytics nicht geladen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen,
+          weder Google Analytics noch Google Ads geladen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen,
           über den Link „Cookie-Einstellungen“ unten auf jeder Seite. Dabei können Daten in die USA übermittelt werden;
           Google ist nach dem EU-US Data Privacy Framework zertifiziert. Näheres finden Sie in der{" "}
           <a href="https://policies.google.com/privacy?hl=de" rel="noopener noreferrer">
