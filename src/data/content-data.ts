@@ -52,6 +52,9 @@ export const LOCATIONS = [
     geo: { lat: 51.4429, lng: 6.9806 },
     mapsUrl: "https://maps.google.com/?cid=10610742105328371468",
     profileName: "SOS-Abdichtung",
+    // opening hours as in the Google profile (Mo–Fr; Saturday 09:00–14:00 at both)
+    weekdayCloses: "18:00",
+    hoursDisplay: "Mo–Fr 08:00–18:00 Uhr · Sa 09:00–14:00 Uhr",
   },
   {
     key: "wuppertal",
@@ -64,6 +67,8 @@ export const LOCATIONS = [
     geo: { lat: 51.2238, lng: 7.1987 },
     mapsUrl: "https://maps.google.com/?cid=9488172034392515214",
     profileName: "Schimmelpeter Wuppertal",
+    weekdayCloses: "18:30",
+    hoursDisplay: "Mo–Fr 08:00–18:30 Uhr · Sa 09:00–14:00 Uhr",
   },
 ] as const;
 
@@ -75,7 +80,7 @@ export const COMPANY = {
   streetAddress: COMPANY_INFO.street,
   postalCode: "45144",
   addressLocality: "Essen",
-  openingHoursDisplay: "Mo–Fr 08:00–18:00 Uhr · Sa 09:00–14:00 Uhr",
+  openingHoursDisplay: "Mo–Fr 08:00–18:00 Uhr (Wuppertal bis 18:30 Uhr) · Sa 09:00–14:00 Uhr",
 };
 
 export const SERVICES: ServiceItem[] = [

@@ -25,6 +25,12 @@ export const GOOGLE_PROFILE_URL = LOCATIONS[0].mapsUrl;
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
+/** Mo–Fr from 08:00 to the location's closing time, Saturday 09:00–14:00, as in the Google profiles. */
+const openingHours = (weekdayCloses: string) => [
+  { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: weekdayCloses },
+  { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
+];
+
 /** The business node shared by every page graph. NAP must match the Google Business Profile. */
 export function businessNode() {
   return {
@@ -59,20 +65,7 @@ export function businessNode() {
       longitude: 6.9806,
     },
     priceRange: "€€",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "09:00",
-        closes: "14:00",
-      },
-    ],
+    openingHoursSpecification: openingHours(LOCATIONS[0].weekdayCloses),
     // every city with its own page, plus the state
     areaServed: [
       ...CITY_PAGES.map((c) => ({ "@type": "City", name: c.name, url: abs(`/kellersanierung/${c.slug}/`) })),
@@ -97,6 +90,7 @@ export function businessNode() {
       hasMap: l.mapsUrl,
       sameAs: [l.mapsUrl, PARTNER_URL],
       priceRange: "€€",
+      openingHoursSpecification: openingHours(l.weekdayCloses),
       parentOrganization: { "@id": BUSINESS_ID },
     })),
     sameAs: [GOOGLE_PROFILE_URL, PARTNER_URL, FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, TIKTOK_URL],

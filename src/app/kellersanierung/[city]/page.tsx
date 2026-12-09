@@ -227,7 +227,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
                       <span className="flex items-start gap-2">
                         <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent-deep" aria-hidden="true" />
                         <span>
-                          {COMPANY.openingHoursDisplay}
+                          {location.hoursDisplay}
                           <br />
                           <a href={`tel:${location.phoneTel}`} className="underline underline-offset-2">
                             {location.phoneDisplay}
